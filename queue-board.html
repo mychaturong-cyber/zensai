@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>คิวหมอวันนี้ · เส้นสาย Zensai Massage</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+  /* จอแนวนอนหน้าเคาน์เตอร์ — ขนาดทั้งหมดอิงความกว้างจอ (vw) อ่านได้จากระยะไกล */
+  html,body{height:100%;overflow:hidden}
+  body{background:var(--c-bg);font-size:1.25vw;line-height:1.35;cursor:none}
+  .wrap{display:grid;grid-template-columns:1fr 22vw;grid-template-rows:auto 1fr auto;gap:1.2vw;height:100vh;padding:1.4vw 1.6vw;box-sizing:border-box}
+  header{grid-column:1/3;display:flex;align-items:center;gap:1.2vw;border-bottom:.15vw solid var(--c-gold);padding-bottom:.8vw}
+  header img{height:4.2vw;width:auto;border-radius:.6vw}
+  header .t{flex:1}
+  header h1{margin:0;font-size:2.3vw;color:var(--c-primary);font-weight:700}
+  header .sub{color:var(--c-text-2);font-size:1.15vw}
+  header .clock{font-size:3.6vw;font-weight:700;color:var(--c-primary);font-variant-numeric:tabular-nums;letter-spacing:.05em}
+  .dot{display:inline-block;width:.7vw;height:.7vw;border-radius:50%;background:var(--c-success);margin-left:.6vw;vertical-align:middle}
+  .dot.off{background:var(--c-danger)}
+
+  .cards{display:grid;gap:1.1vw;align-content:start;grid-template-columns:repeat(auto-fill,minmax(17vw,1fr))}
+  .card{background:var(--c-surface);border-radius:1vw;box-shadow:var(--shadow);padding:1.1vw 1.3vw;border-top:.55vw solid var(--c-line)}
+  .card .nm{font-size:1.7vw;font-weight:700;color:var(--c-text)}
+  .card .st{font-size:2.1vw;font-weight:700;margin-top:.3vw;display:flex;align-items:center;gap:.5vw}
+  .card .en{font-size:.95vw;color:var(--c-text-2);font-weight:500;letter-spacing:.03em}
+  .card .note{font-size:1.2vw;color:var(--c-text-2);margin-top:.25vw}
+  .card.free{border-top-color:#4E8A35}.card.free .st{color:#3F6B2E}
+  .card.soon{border-top-color:#D3A23B}.card.soon .st{color:#9A6B12}
+  .card.busy{border-top-color:#B4452C}.card.busy .st{color:#A3341F}
+  .card.idle{border-top-color:var(--c-line)}.card.idle .st{color:var(--c-text-2)}
+
+  .tl{grid-column:1/2;background:var(--c-surface);border-radius:1vw;box-shadow:var(--shadow);padding:1vw 1.3vw}
+  .tl h2{margin:0 0 .6vw;font-size:1.25vw;color:var(--c-text-2);font-weight:600}
+  .tl .grid{position:relative}
+  .tl .row{display:grid;grid-template-columns:9vw 1fr;align-items:center;height:2.4vw}
+  .tl .row .n{font-weight:600;font-size:1.1vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tl .bar{position:relative;height:1.6vw;background:#E3EEDB;border-radius:.4vw;overflow:hidden}
+  .tl .blk{position:absolute;top:0;bottom:0;background:#BDB7AA;border-left:.1vw solid #fff}
+  .tl .blk.done{background:#DAD5CA}
+  .tl .past{position:absolute;top:0;bottom:0;left:0;background:rgba(250,248,242,.55)}
+  .tl .hours{display:grid;grid-template-columns:9vw 1fr;margin-top:.3vw}
+  .tl .hours .h{position:relative;height:1.3vw;font-size:.85vw;color:var(--c-text-2)}
+  .tl .hours .h span{position:absolute;transform:translateX(-50%)}
+  .tl .now{position:absolute;top:-.3vw;bottom:-.3vw;width:.22vw;background:#C0392B;border-radius:.2vw;z-index:2}
+  .tl .legend{display:flex;gap:1.4vw;font-size:.95vw;color:var(--c-text-2);margin-top:.5vw}
+  .tl .legend i{display:inline-block;width:1.1vw;height:.8vw;border-radius:.2vw;margin-right:.35vw;vertical-align:middle}
+
+  aside{grid-row:2/4;grid-column:2/3;display:flex;flex-direction:column;gap:1.1vw}
+  .box{background:var(--c-surface);border-radius:1vw;box-shadow:var(--shadow);padding:1.1vw;text-align:center}
+  .box h3{margin:0 0 .5vw;font-size:1.35vw;color:var(--c-primary)}
+  .box .en{font-size:.9vw;color:var(--c-text-2)}
+  #qr{width:13vw;height:13vw;margin:.6vw auto;display:block}
+  #qr svg{width:100%;height:100%}
+  .promo{flex:1;display:flex;flex-direction:column;overflow:hidden;text-align:left}
+  .promo .lbl{display:inline-block;align-self:flex-start;font-size:.95vw;font-weight:600;border:.1vw solid var(--c-gold);color:var(--c-primary);border-radius:99px;padding:0 .8vw}
+  .promo img{width:100%;border-radius:.6vw;margin:.6vw 0;object-fit:cover;max-height:13vw}
+  .promo .pt{font-size:1.45vw;font-weight:700;margin-top:.4vw}
+  .promo .pp{font-size:1.8vw;font-weight:700;color:var(--c-primary)}
+  .promo .pp s{font-size:1.1vw;color:var(--c-text-2);font-weight:500;margin-left:.4vw}
+  .promo .pw{font-size:1vw;color:var(--c-text-2)}
+  .fade{animation:f .6s ease}
+  @keyframes f{from{opacity:0}to{opacity:1}}
+
+  .msg{grid-column:1/2;align-self:center;text-align:center;font-size:2vw;color:var(--c-text-2)}
+  .hint{position:fixed;bottom:.6vw;left:50%;transform:translateX(-50%);font-size:.9vw;color:var(--c-text-2);opacity:.8;transition:opacity 1s}
+
+  /* จอแนวตั้ง/มือถือ: เรียงลงล่าง */
+  @media (orientation:portrait){
+    body{font-size:3vw;overflow:auto}html,body{overflow:auto}
+    .wrap{grid-template-columns:1fr;height:auto}
+    header,aside,.tl,.msg{grid-column:1/2}aside{grid-row:auto}
+    .cards{grid-template-columns:1fr 1fr}
+    header img{height:9vw}header h1{font-size:5vw}header .sub{font-size:2.6vw}header .clock{font-size:7vw}
+    .card .nm{font-size:4vw}.card .st{font-size:4.6vw}.card .note,.card .en{font-size:2.8vw}
+    .tl .row{grid-template-columns:18vw 1fr;height:5vw}.tl .row .n{font-size:2.6vw}.tl .bar{height:3.4vw}
+    .tl .hours{grid-template-columns:18vw 1fr}.tl .hours .h{font-size:2vw;height:3vw}.tl h2,.tl .legend{font-size:2.6vw}
+    #qr{width:40vw;height:40vw}.box h3{font-size:4vw}.box .en{font-size:2.6vw}
+    .promo .pt{font-size:4vw}.promo .pp{font-size:4.6vw}.promo .pw,.promo .lbl{font-size:2.6vw}.promo img{max-height:50vw}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="logo.png" alt="" onerror="this.remove()">
+    <div class="t">
+      <h1>คิวหมอวันนี้ <span class="en" style="font-size:1.1vw;color:var(--c-text-2);font-weight:500">Therapist availability today</span></h1>
+      <div class="sub" id="date">—</div>
+    </div>
+    <div class="clock" id="clock">--:--</div><span class="dot" id="dot" title="สถานะการเชื่อมต่อ"></span>
+  </header>
+
+  <section class="cards" id="cards"><div class="msg">กำลังโหลด…</div></section>
+
+  <section class="tl" id="tl" hidden>
+    <h2>ตารางเวลาวันนี้ · Today's schedule</h2>
+    <div class="grid" id="tlg"></div>
+    <div class="legend"><span><i style="background:#E3EEDB"></i>ว่าง Available</span><span><i style="background:#BDB7AA"></i>จองแล้ว Booked</span><span><i style="background:#C0392B;width:.25vw"></i>ตอนนี้ Now</span></div>
+  </section>
+
+  <aside>
+    <div class="box">
+      <h3>จองคิวล่วงหน้าทางไลน์</h3>
+      <div class="en">Scan to book via LINE</div>
+      <div id="qr"></div>
+      <div class="en" id="phone"></div>
+    </div>
+    <div class="box promo" id="promo" hidden></div>
+  </aside>
+</div>
+<div class="hint" id="hint">แตะหน้าจอเพื่อแสดงเต็มจอ</div>
+
+<script>
+const GAS_URL = "https://script.google.com/macros/s/AKfycbzGYGDZ9U1p-C6fhe0xOBfk2Kd2uC1qpuZTYIqtyW0Fg2zHU_-hNtagqy3VfTC_7IYmIg/exec";
+const DEFAULT_LINE = "https://lin.ee/VCzZf3y";
+const SOON_MIN = 60;   // ว่างน้อยกว่านี้ (นาที) ก่อนคิวถัดไป = สีเหลือง
+const SHORT_MIN = 30;  // ว่างน้อยกว่านี้ = ถือว่าไม่พอรับลูกค้าใหม่
+const TH_DAYS = ["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"];
+const TH_MON = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+
+let B = null, offsetMin = 0, promos = [], pIdx = 0, lastOk = 0;
+const $ = id => document.getElementById(id);
+const hm = m => { m = Math.max(0, Math.round(m)); return String(Math.floor(m/60)%24).padStart(2,"0") + ":" + String(m%60).padStart(2,"0"); };
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const post = body => fetch(GAS_URL, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(body) }).then(r => r.json());
+
+// เวลาไทยจากนาฬิกาเครื่อง (แก้ด้วย offset จากเซิร์ฟเวอร์ถ้าเครื่องตั้งเวลาเพี้ยน)
+function bkkNow(){ const d = new Date(Date.now() + 7*3600e3); return { mins: d.getUTCHours()*60 + d.getUTCMinutes() + d.getUTCSeconds()/60, d }; }
+function nowMins(){ return bkkNow().mins + offsetMin; }
+
+function status(doc, now){
+  const buf = (B && B.buffer) || 0, close = B.close;
+  const bk = doc.slots;   // คิวที่ชำระแล้วก็นับว่าไม่ว่างจนถึงเวลาจบ (บางครั้งจ่ายก่อนนวดเสร็จ)
+  const cur = bk.find(s => s[0] <= now && now < s[1]);
+  if (cur){
+    // ต่อคิวที่ติดกันเพื่อหาเวลาว่างจริง
+    let end = cur[1];
+    for (const s of bk) if (s[0] >= cur[0] && s[0] <= end + buf + SHORT_MIN) end = Math.max(end, s[1]);
+    if (end + buf >= close) return { c:"busy", t:"กำลังให้บริการ", en:"In service", n:"คิวเต็มถึงปิดร้าน · Fully booked" };
+    return { c:"busy", t:"กำลังให้บริการ", en:"In service", n:"ว่างอีกครั้ง " + hm(end + buf) + " น. · Free at " + hm(end + buf) };
+  }
+  const next = bk.filter(s => s[0] > now).sort((a,b) => a[0]-b[0])[0];
+  const until = next ? next[0] - buf : close;
+  const free = until - now;
+  if (free < SHORT_MIN && !next) return { c:"idle", t:"ใกล้ปิดร้าน", en:"Closing soon", n:"ร้านปิด " + hm(close) + " น." };
+  if (free < SHORT_MIN){
+    let end = next[1];
+    for (const s of bk) if (s[0] >= next[0] && s[0] <= end + buf + SHORT_MIN) end = Math.max(end, s[1]);
+    if (end + buf >= close) return { c:"busy", t:"มีคิวจองแล้ว", en:"Booked", n:"คิวเต็มถึงปิดร้าน · Fully booked" };
+    return { c:"busy", t:"มีคิวจองแล้ว", en:"Booked", n:"ว่างอีกครั้ง " + hm(end + buf) + " น. · Free at " + hm(end + buf) };
+  }
+  if (!next) return { c:"free", t:"ว่าง", en:"Available now", n:"รับลูกค้าได้ถึงปิดร้าน " + hm(close) + " น." };
+  if (free < SOON_MIN) return { c:"soon", t:"ว่างถึง " + hm(until), en:"Available until " + hm(until), n:"นวดได้ประมาณ " + Math.floor(free/30)*30 + " นาที" };
+  return { c:"free", t:"ว่าง", en:"Available now", n:"ว่างถึง " + hm(until) + " น. (" + (Math.floor(free/30)/2) + " ชม.)" };
+}
+
+function render(){
+  const { d } = bkkNow(), now = nowMins();
+  $("clock").textContent = hm(now);
+  $("date").textContent = "วัน" + TH_DAYS[d.getUTCDay()] + "ที่ " + d.getUTCDate() + " " + TH_MON[d.getUTCMonth()] + " " + (d.getUTCFullYear() + 543);
+  $("dot").className = "dot" + (Date.now() - lastOk > 3*60e3 ? " off" : "");
+  if (!B) return;
+
+  const cards = $("cards"), tl = $("tl");
+  if (B.closed){ cards.innerHTML = '<div class="msg">วันนี้ร้านปิด · Closed today</div>'; tl.hidden = true; return; }
+  if (now < B.open || now >= B.close){
+    const msg = now < B.open ? "ร้านเปิด " + hm(B.open) + " น. · Opens at " + hm(B.open) : "ร้านปิดแล้ว · Closed (เปิด " + hm(B.open) + " น.)";
+    cards.innerHTML = '<div class="msg">' + msg + '</div>';
+  } else if (!B.doctors.length){
+    cards.innerHTML = '<div class="msg">สอบถามพนักงานได้เลยครับ · Please ask our staff</div>';
+  } else {
+    cards.innerHTML = B.doctors.map(doc => {
+      const s = status(doc, now);
+      return '<div class="card ' + s.c + '"><div class="nm">' + esc(doc.name) + '</div>' +
+             '<div class="st">' + (s.c === "free" ? "🟢" : s.c === "soon" ? "🟡" : "🔴") + " " + esc(s.t) + '</div>' +
+             '<div class="en">' + esc(s.en) + '</div><div class="note">' + esc(s.n) + '</div></div>';
+    }).join("");
+  }
+
+  // timeline
+  if (!B.doctors.length){ tl.hidden = true; return; }
+  tl.hidden = false;
+  const o = B.open, span = Math.max(60, B.close - B.open), pct = m => Math.min(100, Math.max(0, (m - o) / span * 100));
+  let h = "";
+  B.doctors.forEach(doc => {
+    h += '<div class="row"><div class="n">' + esc(doc.name) + '</div><div class="bar">' +
+         doc.slots.map(s => '<div class="blk' + (s[2] === "done" ? " done" : "") + '" style="left:' + pct(s[0]) + '%;width:' + (pct(s[1]) - pct(s[0])) + '%"></div>').join("") +
+         '<div class="past" style="width:' + pct(now) + '%"></div></div></div>';
+  });
+  let hrs = "";
+  for (let m = Math.ceil(o/60)*60; m <= B.close; m += 60) hrs += '<span style="left:' + pct(m) + '%">' + (m/60) + ':00</span>';
+  h += '<div class="hours"><div></div><div class="h">' + hrs + '</div></div>';
+  $("tlg").innerHTML = h;
+  if (now >= o && now <= B.close){
+    const bar = $("tlg").querySelector(".bar"), g = $("tlg");
+    const left = bar.offsetLeft + bar.offsetWidth * pct(now) / 100;
+    const ln = document.createElement("div"); ln.className = "now"; ln.style.left = left + "px";
+    ln.style.top = "0"; ln.style.height = (B.doctors.length * bar.parentElement.offsetHeight) + "px";
+    g.appendChild(ln);
+  }
+}
+
+async function load(){
+  try {
+    const r = await post({ action:"board" });
+    if (!r || !r.success) throw new Error(r && r.error);
+    B = r; lastOk = Date.now();
+    const local = bkkNow().mins, diff = r.nowMins - local;
+    offsetMin = Math.abs(diff) > 3 && Math.abs(diff) < 720 ? diff : 0;   // เครื่องเวลาเพี้ยนเกิน 3 นาที ใช้เวลาเซิร์ฟเวอร์
+    drawQR(r.lineUrl || DEFAULT_LINE);
+    $("phone").textContent = r.phone ? "โทร " + r.phone : "";
+  } catch (e) { /* ใช้ข้อมูลเดิมต่อ จุดสถานะจะเป็นสีแดงถ้าขาดนานเกิน 3 นาที */ }
+  render();
+}
+
+let qrFor = "";
+function drawQR(url){
+  if (url === qrFor || typeof qrcode !== "function") return;
+  const q = qrcode(0, "M"); q.addData(url); q.make();
+  $("qr").innerHTML = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+  qrFor = url;
+}
+
+async function loadPromos(){
+  try {
+    const r = await post({ action:"promos" });
+    const d = bkkNow().d, today = d.getUTCDay(), now = nowMins();
+    promos = (r.promos || []).filter(p => !p.days || !p.days.length || p.days.indexOf(today) >= 0);
+  } catch (e) {}
+  showPromo();
+}
+function showPromo(){
+  const box = $("promo");
+  if (!promos.length){ box.hidden = true; return; }
+  const p = promos[pIdx++ % promos.length];
+  const when = [p.daysText, p.from && p.to ? p.from + "–" + p.to + " น." : ""].filter(Boolean).join(" · ");
+  box.hidden = false;
+  box.innerHTML = '<div class="fade"><span class="lbl">โปรวันนี้ · Today\'s promotion</span>' +
+    (p.image ? '<img src="' + esc(p.image) + '" alt="" onerror="this.remove()">' : "") +
+    '<div class="pt">' + esc(p.title) + '</div>' +
+    (p.price ? '<div class="pp">฿' + p.price.toLocaleString() + (p.normal > p.price ? '<s>฿' + p.normal.toLocaleString() + '</s>' : "") + '</div>' : "") +
+    (when ? '<div class="pw">' + esc(when) + '</div>' : "") + '</div>';
+}
+
+// เต็มจอ + กันจอดับ
+let wake = null;
+async function keepAwake(){ try { if ("wakeLock" in navigator && !wake) { wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => wake = null); } } catch (e) {} }
+document.addEventListener("click", () => {
+  const el = document.documentElement;
+  if (!document.fullscreenElement && el.requestFullscreen) el.requestFullscreen().catch(() => {});
+  keepAwake();
+});
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") keepAwake(); });
+setTimeout(() => $("hint").style.opacity = 0, 8000);
+
+load(); loadPromos(); keepAwake();
+setInterval(load, 60e3);
+setInterval(loadPromos, 15*60e3);
+setInterval(showPromo, 12e3);
+setInterval(render, 15e3);
+setInterval(() => { $("clock").textContent = hm(nowMins()); }, 1e3);
+window.addEventListener("resize", render);
+</script>
+</body>
+</html>
